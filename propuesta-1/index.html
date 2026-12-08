@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laura San Juan — Graphic Designer</title>
+<meta name="description" content="Laura San Juan Guia — Graphic designer based in Tampa, FL. Branding, visual identity, digital marketing and web design.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231B1A17'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-style='italic' fill='%23F5F1EA' text-anchor='middle'>L</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F1EA;
+    --paper-2:#ECE6DB;
+    --ink:#1B1A17;
+    --muted:#6B665C;
+    --line:#D6CFC2;
+    --accent:#9A3B26;
+    --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
+    --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --wrap:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+  ::selection{background:var(--ink);color:var(--paper)}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .3s}
+  header.scrolled{border-bottom-color:var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;height:72px}
+  .brand{font-family:var(--serif);font-size:24px;letter-spacing:-.01em}
+  .brand em{color:var(--accent)}
+  .nav ul{display:flex;gap:32px;list-style:none;font-size:14px}
+  .nav ul a{color:var(--muted);transition:color .2s}
+  .nav ul a:hover{color:var(--ink)}
+
+  /* Hero */
+  .hero{padding-top:120px;padding-bottom:96px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px;margin-bottom:40px}
+  .eyebrow::before{content:"";width:32px;height:1px;background:var(--muted)}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,11vw,168px);line-height:.92;letter-spacing:-.035em}
+  h1 em{font-style:italic;color:var(--accent)}
+  .hero-foot{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:72px;align-items:end}
+  .hero-foot p{font-size:20px;line-height:1.5;max-width:30ch}
+  .hero-meta{display:flex;justify-content:flex-end;gap:48px;font-size:14px;color:var(--muted)}
+  .hero-meta strong{display:block;color:var(--ink);font-weight:500}
+
+  /* Sections */
+  section{padding:120px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:56px;gap:24px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.02em}
+  h2 em{font-style:italic}
+  .sec-head span{font-size:14px;color:var(--muted)}
+
+  /* Work list */
+  .work{list-style:none;border-top:1px solid var(--ink)}
+  .work li{border-bottom:1px solid var(--line)}
+  .work a{display:grid;grid-template-columns:64px 1.4fr 1fr 120px;gap:24px;align-items:center;padding:32px 0;position:relative;transition:padding .35s ease}
+  .work .n{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .work .t{font-family:var(--serif);font-size:clamp(28px,3.2vw,44px);line-height:1.05;letter-spacing:-.015em}
+  .work .c{font-size:14px;color:var(--muted)}
+  .work .y{font-size:14px;text-align:right;color:var(--muted)}
+  .work a:hover{padding-left:16px}
+  .work a:hover .t{color:var(--accent)}
+  .work .thumb{position:absolute;right:160px;top:50%;width:220px;aspect-ratio:4/3;transform:translateY(-50%) scale(.92) rotate(-2deg);opacity:0;pointer-events:none;transition:opacity .3s,transform .35s ease;border-radius:2px;overflow:hidden;box-shadow:0 20px 40px -20px rgba(27,26,23,.45)}
+  .work a:hover .thumb{opacity:1;transform:translateY(-50%) scale(1) rotate(-2deg)}
+
+  /* Placeholder artworks — replace with <img src="..."> */
+  .ph{width:100%;height:100%;display:grid;place-items:center;position:relative}
+  .ph-1{background:#2E3A2F}
+  .ph-1::after{content:"Aa";font-family:var(--serif);font-size:72px;color:#E9E1CF;font-style:italic}
+  .ph-2{background:#C98A5B}
+  .ph-2::after{content:"";width:38%;aspect-ratio:2/3;background:#F5F1EA;border-radius:4px 4px 10px 10px;box-shadow:16px 10px 0 #9A3B26}
+  .ph-3{background:#E4DDD0}
+  .ph-3::after{content:"";width:70%;height:56%;border:2px solid #1B1A17;border-top-width:14px;border-radius:4px}
+  .ph-4{background:#1B1A17}
+  .ph-4::after{content:"";width:46%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#9A3B26 0 25%,#E9E1CF 0 50%,#9A3B26 0 75%,#E9E1CF 0)}
+  .ph-5{background:#9A3B26}
+  .ph-5::after{content:"";width:60%;aspect-ratio:16/9;background:repeating-linear-gradient(90deg,#F5F1EA 0 8px,transparent 8px 16px);opacity:.85}
+
+  /* About */
+  .about{background:var(--paper-2)}
+  .about-grid{display:grid;grid-template-columns:5fr 7fr;gap:80px}
+  .portrait{aspect-ratio:4/5;background:linear-gradient(160deg,#D6CFC2,#B9AF9E);border-radius:2px;display:grid;place-items:center;font-family:var(--serif);font-size:120px;font-style:italic;color:var(--paper)}
+  .about p.lead{font-family:var(--serif);font-size:clamp(26px,2.6vw,34px);line-height:1.25;letter-spacing:-.01em;margin-bottom:32px}
+  .about p{color:#3A3732;margin-bottom:16px;max-width:60ch}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+  .facts b{display:block;font-family:var(--serif);font-weight:400;font-size:48px;line-height:1}
+  .facts span{font-size:13px;color:var(--muted)}
+
+  /* Experience */
+  .exp{border-top:1px solid var(--ink)}
+  .exp-row{display:grid;grid-template-columns:200px 1fr 1.4fr;gap:32px;padding:36px 0;border-bottom:1px solid var(--line)}
+  .exp-row .when{font-size:14px;color:var(--muted)}
+  .exp-row h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1}
+  .exp-row .role{font-size:14px;color:var(--accent);margin-top:6px}
+  .exp-row ul{list-style:none;color:#3A3732;font-size:15px}
+  .exp-row li{padding-left:18px;position:relative;margin-bottom:8px}
+  .exp-row li::before{content:"—";position:absolute;left:0;color:var(--muted)}
+
+  /* Skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+  .skills-grid h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .skills-grid ul{list-style:none}
+  .skills-grid li{font-family:var(--serif);font-size:24px;line-height:1.5}
+
+  /* Contact */
+  .contact{background:var(--ink);color:var(--paper);padding:140px 0 48px}
+  .contact .eyebrow{color:#A39C8F}
+  .contact .eyebrow::before{background:#A39C8F}
+  .contact h2{font-size:clamp(48px,8vw,120px);line-height:.95;margin-bottom:56px}
+  .mail{font-family:var(--serif);font-size:clamp(28px,4vw,56px);font-style:italic;border-bottom:1px solid #4A4740;padding-bottom:8px;display:inline-block;transition:color .2s,border-color .2s;word-break:break-all}
+  .mail:hover{color:#E0A38F;border-color:#E0A38F}
+  .contact-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-top:120px;padding-top:32px;border-top:1px solid #34322D;font-size:14px;color:#A39C8F}
+  .contact-foot a:hover{color:var(--paper)}
+  .contact-foot nav{display:flex;gap:28px}
+
+  /* Reveal */
+  .r{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .r.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.r{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  @media (max-width:900px){
+    .wrap{padding:0 20px}
+    .nav ul{gap:18px}
+    .nav ul li:nth-child(n+3){display:none}
+    .hero{padding-top:72px;padding-bottom:64px}
+    .hero-foot{grid-template-columns:1fr;gap:32px;margin-top:48px}
+    .hero-meta{justify-content:flex-start}
+    section{padding:80px 0}
+    .work a{grid-template-columns:40px 1fr;gap:4px 16px;padding:24px 0}
+    .work .c{grid-column:2}
+    .work .y{display:none}
+    .work .thumb{display:none}
+    .about-grid{grid-template-columns:1fr;gap:40px}
+    .portrait{max-width:360px}
+    .exp-row{grid-template-columns:1fr;gap:12px}
+    .skills-grid{grid-template-columns:1fr;gap:40px}
+    .facts b{font-size:36px}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="brand">Laura <em>San Juan</em></a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow r">Graphic Designer — Tampa, Florida</p>
+    <h1 class="r">Laura<br>San Juan <em>Guia</em></h1>
+    <div class="hero-foot r">
+      <p>Branding, visual identity and digital design that give brands a clear and lasting voice.</p>
+      <div class="hero-meta">
+        <div><strong>4+ years</strong>of experience</div>
+        <div><strong>ISDi</strong>Havana, Cuba</div>
+        <div><strong>Available</strong>for projects</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head r">
+        <h2>Selected <em>work</em></h2>
+        <span>2022 — 2026</span>
+      </div>
+      <!-- To add real projects: replace each <div class="ph ph-N"></div> with <img src="img/project.jpg" alt="..."> -->
+      <ul class="work">
+        <li class="r"><a href="#contact">
+          <span class="n">01</span><span class="t">Brand identity systems</span><span class="c">Branding · ONDI</span><span class="y">2022</span>
+          <span class="thumb"><div class="ph ph-1"></div></span>
+        </a></li>
+        <li class="r"><a href="#contact">
+          <span class="n">02</span><span class="t">Packaging design</span><span class="c">Packaging · LSJ Design Agency</span><span class="y">2023–25</span>
+          <span class="thumb"><div class="ph ph-2"></div></span>
+        </a></li>
+        <li class="r"><a href="#contact">
+          <span class="n">03</span><span class="t">Responsive websites</span><span class="c">Web &amp; UI · LSJ Design Agency</span><span class="y">2023–25</span>
+          <span class="thumb"><div class="ph ph-3"></div></span>
+        </a></li>
+        <li class="r"><a href="#contact">
+          <span class="n">04</span><span class="t">Mortgage marketing campaigns</span><span class="c">Digital &amp; print · Premier Mortgage</span><span class="y">2026</span>
+          <span class="thumb"><div class="ph ph-4"></div></span>
+        </a></li>
+        <li class="r"><a href="#contact">
+          <span class="n">05</span><span class="t">Film school promotional content</span><span class="c">Social media · EICTV</span><span class="y">2022</span>
+          <span class="thumb"><div class="ph ph-5"></div></span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap about-grid">
+      <!-- Replace with: <img class="portrait" src="img/laura.jpg" alt="Laura San Juan"> -->
+      <div class="portrait r" aria-hidden="true">L</div>
+      <div>
+        <p class="eyebrow r">About</p>
+        <p class="lead r">I build cohesive brand experiences, from the first concept to the last pixel and the final print.</p>
+        <p class="r">I'm a graphic designer with more than four years of experience in branding, visual identity, digital marketing and web design. I trained at ISDi, the Higher Institute of Design of the University of Havana, and have worked across cultural institutions, design agencies and the financial sector.</p>
+        <p class="r">My work rests on typography, visual communication and creative problem-solving: understanding what a brand needs to say, and finding the simplest way to say it well.</p>
+        <div class="facts r">
+          <div><b>4+</b><span>Years designing</span></div>
+          <div><b>4</b><span>Studios &amp; companies</span></div>
+          <div><b>2</b><span>Countries</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head r">
+        <h2><em>Experience</em></h2>
+        <span>Florida · Cuba</span>
+      </div>
+      <div class="exp">
+        <div class="exp-row r">
+          <div class="when">Mar 2026 — Nov 2026<br>Boca Raton, FL</div>
+          <div><h3>Premier Mortgage Associates</h3><div class="role">Graphic Designer</div></div>
+          <ul>
+            <li>Digital and print marketing materials, campaigns and client-facing communications.</li>
+            <li>Monthly content strategies and creative concepts with the marketing team.</li>
+            <li>Social graphics, testimonials and marketing videos within the brand system.</li>
+          </ul>
+        </div>
+        <div class="exp-row r">
+          <div class="when">Mar 2023 — Jan 2026<br>Tampa, FL</div>
+          <div><h3>LSJ Design Agency</h3><div class="role">Graphic Designer &amp; Web Developer</div></div>
+          <ul>
+            <li>Brand audits that identify improvements and strategic opportunities.</li>
+            <li>Responsive websites designed and built for a good user experience.</li>
+            <li>Campaign visuals and packaging designs that improve market appeal.</li>
+          </ul>
+        </div>
+        <div class="exp-row r">
+          <div class="when">Aug 2022 — Jan 2023<br>Cuba</div>
+          <div><h3>EICTV</h3><div class="role">Graphic Designer · International School of Cinema and Television</div></div>
+          <ul>
+            <li>Digital marketing content and social visuals for brand awareness.</li>
+            <li>Redesign of educational and promotional materials.</li>
+          </ul>
+        </div>
+        <div class="exp-row r">
+          <div class="when">Jan 2022 — Jul 2022<br>Cuba</div>
+          <div><h3>ONDI</h3><div class="role">Graphic Designer · National Design Office</div></div>
+          <ul>
+            <li>A design evaluation system to assess the quality of visual identity projects.</li>
+            <li>Branding strategies for companies across several industries.</li>
+          </ul>
+        </div>
+        <div class="exp-row r">
+          <div class="when">Sep 2017 — Dec 2021<br>Havana, Cuba</div>
+          <div><h3>ISDi · University of Havana</h3><div class="role">Bachelor's Degree in Graphic Design</div></div>
+          <ul><li>Higher Institute of Design.</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head r"><h2>What I <em>do</em></h2></div>
+      <div class="skills-grid">
+        <div class="r">
+          <h3>Design</h3>
+          <ul><li>Branding &amp; identity</li><li>Typography</li><li>Packaging</li><li>Print &amp; editorial</li></ul>
+        </div>
+        <div class="r">
+          <h3>Digital</h3>
+          <ul><li>Web design · HTML &amp; CSS</li><li>UI / UX</li><li>Social media</li><li>Video editing</li></ul>
+        </div>
+        <div class="r">
+          <h3>Tools</h3>
+          <ul><li>Illustrator · Photoshop</li><li>InDesign · After Effects</li><li>Premiere Pro</li><li>Figma · Canva</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="contact">
+  <div class="wrap">
+    <p class="eyebrow r">Contact</p>
+    <h2 class="r">Let's make<br>something <em>clear.</em></h2>
+    <a class="mail r" href="mailto:lsanjuan.designer@gmail.com">lsanjuan.designer@gmail.com</a>
+    <div class="contact-foot">
+      <span>© <span id="y">2026</span> Laura San Juan Guia · Tampa, FL</span>
+      <nav>
+        <a href="https://www.linkedin.com/in/laurasanjuan99" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:lsanjuan.designer@gmail.com">Email</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const h = document.querySelector('header');
+  addEventListener('scroll', () => h.classList.toggle('scrolled', scrollY > 8), {passive:true});
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.r').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
