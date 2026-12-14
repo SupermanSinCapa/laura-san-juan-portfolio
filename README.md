@@ -1,18 +1,30 @@
 # Laura San Juan — Portfolio
 
-Portfolio de **Laura San Juan Guia**, diseñadora gráfica (Tampa, FL).
+Portfolio de **Laura San Juan Guia**, diseñadora gráfica y desarrolladora web (Tampa, FL).
 
 Web: https://supermansincapa.github.io/laura-san-juan-portfolio/
 
-Diseño en modo oscuro con acentos color arena (Fraunces + Manrope). Es un único
-`index.html` estático, sin dependencias ni build.
+Sigue el estilo de su portfolio en PDF: rosa empolvado (`#EBB8AA`), titulares en
+Poppins Bold con punto final, texto en EB Garamond y etiquetas con espaciado amplio.
 
-## Cómo poner imágenes reales
+## Estructura
 
-Los recuadros de proyectos y la foto son ilustraciones provisionales hechas con CSS.
-Crea una carpeta `img/` y sustituye:
+- `index.html`: toda la web (HTML, CSS y JS en un solo archivo, sin build).
+- `img/`: imágenes de los proyectos a 1600 px, usadas en la vista de cada proyecto.
+- `img/thumb/`: las mismas imágenes a 800 px, para la cuadrícula y la portada.
 
-- cada `<div class="art art-N"></div>` (proyectos) por
-  `<img class="art" src="img/proyecto.jpg" alt="Descripción" style="width:100%;height:100%;object-fit:cover">`
-- el `<div class="photo ...">ls</div>` (retrato) por
-  `<img class="photo" src="img/laura.jpg" alt="Laura San Juan" style="object-fit:cover">`
+## Añadir o editar un proyecto
+
+Los proyectos están en el array `PROJECTS` al final de `index.html`:
+
+```js
+{ id:"natures-bean", cat:"Packaging Design", title:"Nature’s Bean", client:"Nature’s Bean",
+  date:"March 2025", desc:"…", cover:"naturesbean-1",
+  imgs:[["naturesbean-1",1396,1104], ["naturesbean-2",1056,752]] }
+```
+
+`cat` debe ser una de: `Branding`, `Packaging Design`, `Web Design`, `Social Media`.
+Cada imagen va como `[nombre, ancho, alto]` y necesita `img/<nombre>.jpg`; la portada
+(`cover`) necesita además `img/thumb/<nombre>.jpg`.
+
+Cada proyecto tiene enlace propio: `…/#project/<id>`.
